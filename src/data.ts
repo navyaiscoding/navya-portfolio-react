@@ -48,6 +48,8 @@ export interface ExperienceRole {
   period: string
   // Short key facts shown as chips above the description
   highlights: string[]
+  // Show the highlights as a mini step-by-step timeline instead of chips
+  highlightsAsSteps?: boolean
 }
 
 // One employer. Several roles at the same company (e.g. a promotion) live in
@@ -187,6 +189,7 @@ export const experience: ExperienceEntry[] = [
         role: 'Software Engineer',
         period: '11/2024 – 02/2026',
         highlights: ['GenAI', 'BFF architecture', 'MCP servers', 'LangGraph agents', 'Claude Code workflows'],
+        highlightsAsSteps: true,
       },
     ],
   },

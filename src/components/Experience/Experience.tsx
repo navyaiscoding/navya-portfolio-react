@@ -32,11 +32,19 @@ export default function Experience() {
                     <h4 className="exp-role-title">{r.role}</h4>
                     <p className="muted small">{r.period}</p>
 
-                    <ul className="exp-chips" aria-label="Key facts">
-                      {r.highlights.map((h) => (
-                        <li key={h} className="exp-chip">{h}</li>
-                      ))}
-                    </ul>
+                    {r.highlightsAsSteps ? (
+                      <ol className="exp-mini-steps" aria-label="Key milestones">
+                        {r.highlights.map((h) => (
+                          <li key={h} className="exp-mini-step">{h}</li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <ul className="exp-chips" aria-label="Key facts">
+                        {r.highlights.map((h) => (
+                          <li key={h} className="exp-chip">{h}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 ))}
               </div>
