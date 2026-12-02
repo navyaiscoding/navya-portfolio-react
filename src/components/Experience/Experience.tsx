@@ -62,12 +62,6 @@ export default function Experience() {
                   <SkillIcon name={item} raised={i % 2 === 0} key={item} />
                 ))}
               </div>
-
-              <div className="exp-body">
-                {r.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
             </article>
           ))}
         </div>
