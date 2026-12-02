@@ -1,7 +1,6 @@
 import { experience, type ExperienceEntry } from '../../data'
 import { useReveal } from '../../hooks'
 import SectionHeading from '../SectionHeading/SectionHeading'
-import SkillIcon from '../Skills/SkillIcon'
 import './Experience.css'
 
 // "06/2019 – 04/2022" style periods -> the company's overall span, e.g. "2019 – 2022".
@@ -38,12 +37,6 @@ export default function Experience() {
                         <li key={h} className="exp-chip">{h}</li>
                       ))}
                     </ul>
-
-                    <div className="skill-icons-row exp-stack">
-                      {r.stack.map((item, i) => (
-                        <SkillIcon name={item} raised={i % 2 === 0} key={item} />
-                      ))}
-                    </div>
                   </div>
                 ))}
               </div>

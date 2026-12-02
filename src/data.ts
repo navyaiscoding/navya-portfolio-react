@@ -48,8 +48,6 @@ export interface ExperienceRole {
   period: string
   // Short key facts shown as chips above the description
   highlights: string[]
-  // Tech tiles (labels must match skillIcons.ts; unknown ones show initials)
-  stack: string[]
 }
 
 // One employer. Several roles at the same company (e.g. a promotion) live in
@@ -189,7 +187,6 @@ export const experience: ExperienceEntry[] = [
         role: 'Software Engineer',
         period: '11/2024 – 02/2026',
         highlights: ['GenAI', 'BFF architecture', 'MCP servers', 'LangGraph agents', 'Claude Code workflows'],
-        stack: ['React', 'Next.js', 'TypeScript', 'Node.js', 'MCP', 'LangGraph', 'Claude Code', 'GenAI', 'Adobe Analytics', 'Tag Analytics'],
       },
     ],
   },
@@ -200,13 +197,11 @@ export const experience: ExperienceEntry[] = [
         role: 'Senior Frontend Developer',
         period: '07/2023 – 11/2024',
         highlights: ['Team Lead', 'Service Request Platform', 'SSO approval workflows', '.NET/C# REST APIs'],
-        stack: ['React', 'TypeScript', 'GraphQL', '.NET', 'C#', 'REST APIs'],
       },
       {
         role: 'Senior Systems Engineer',
         period: '05/2022 – 06/2023',
         highlights: ['Production Delivery', 'Account Opening Portal', 'Stock Locate Portal', 'API and System Design'],
-        stack: ['React', 'TypeScript', '.NET', 'C#', 'REST APIs', 'SQL'],
       },
     ],
   },
@@ -217,7 +212,6 @@ export const experience: ExperienceEntry[] = [
         role: 'Project Engineer',
         period: '06/2019 – 04/2022',
         highlights: ['3 consecutive releases', 'VISA Click to Pay', 'UAE mobile banking app', 'User Experience'],
-        stack: ['React', 'Redux', 'JavaScript', 'React Native', 'Adobe Analytics', 'Tag Analytics', 'SAST', 'DAST', 'Nexus'],
       },
     ],
   },

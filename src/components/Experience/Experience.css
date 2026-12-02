@@ -84,8 +84,6 @@
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-.exp-stack { --cat-color: var(--accent); margin-top: 1.25rem; }
-
 /* Phones: drop the date column, put the years above the card */
 @media (max-width: 45rem) {
   .exp-item {
