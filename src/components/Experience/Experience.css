@@ -1,88 +1,77 @@
-/* --- Career-path stepper ---------------------------------------------- */
-.exp-steps {
-  display: flex;
-  margin-bottom: 2rem;
+/* --- Vertical career timeline ----------------------------------------- */
+.exp-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.exp-step {
-  flex: 1;
+/* when | rail | card */
+.exp-item {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0 0.25rem 0.5rem;
-  background: none;
-  border: none;
-  font-family: inherit;
+  display: grid;
+  grid-template-columns: 6.5rem 1.25rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding-bottom: 1.75rem;
+}
+.exp-item:last-child { padding-bottom: 0; }
+
+.exp-when {
+  margin: 0;
+  padding-top: 1.25rem;
+  text-align: right;
+  font-size: 0.85rem;
   color: var(--muted);
-  cursor: pointer;
-  transition: color 0.2s;
+  white-space: nowrap;
 }
-/* connector line running from this step's dot to the next */
-.exp-step:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  top: 0.4375rem;
-  left: 50%;
-  width: 100%;
-  height: 2px;
-  background: var(--border);
-}
-.exp-step-dot {
+
+/* the dot, plus the line running down to the next employer */
+.exp-dot {
   position: relative;
-  z-index: 1;
+  justify-self: center;
   width: 0.9375rem;
   height: 0.9375rem;
+  margin-top: 1.3rem;
   border-radius: 50%;
   background: var(--card);
   border: 2px solid var(--border);
-  margin-bottom: 0.375rem;
+  z-index: 1;
   transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
-.exp-step-years { font-size: 0.78rem; }
-.exp-step-company { font-size: 0.95rem; font-weight: 600; color: var(--text); transition: color 0.2s; }
-.exp-step:hover .exp-step-dot { border-color: var(--accent); }
-.exp-step:hover .exp-step-company { color: var(--text-bright); }
-.exp-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 0.5rem; }
-.exp-step.active .exp-step-dot {
+.exp-item:first-child .exp-dot {
   background: var(--accent);
   border-color: var(--accent);
   box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--accent) 22%, transparent);
 }
-.exp-step.active .exp-step-company,
-.exp-step.active .exp-step-years { color: var(--accent); }
-
-/* --- Role panel ------------------------------------------------------------ */
-.exp-roles {
-  display: flex;
-  flex-direction: column;
-  gap: 2.25rem;
-  animation: exp-fade 0.35s ease;
-}
-@keyframes exp-fade {
-  from { opacity: 0; transform: translateY(0.375rem); }
-  to { opacity: 1; transform: none; }
-}
-
-/* Several roles at one employer: a vertical timeline, newest at the top */
-.exp-roles.multi {
-  border-left: 2px solid var(--border);
-  padding-left: 1.5rem;
-  margin-left: 0.375rem;
-}
-.exp-role { position: relative; }
-.exp-role-dot {
+.exp-item:not(:last-child)::before {
+  content: '';
   position: absolute;
-  left: -1.9375rem;
-  top: 0.4rem;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0.1875rem var(--bg);
+  top: 1.9rem;
+  bottom: -1.3rem;
+  left: calc(6.5rem + 1.25rem + 0.625rem - 1px);
+  width: 2px;
+  background: var(--border);
 }
+.exp-item:hover .exp-dot { border-color: var(--accent); }
 
-.exp-role h3 { color: var(--text-bright); font-size: 1.3rem; margin-bottom: 0.25rem; }
+/* --- Employer card ---------------------------------------------------- */
+.exp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.exp-item:hover .exp-card { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+
+.exp-company { color: var(--accent); font-size: 0.95rem; font-weight: 600; margin: 0 0 0.75rem; }
+
+/* Several roles at one employer: stacked and divided, newest first */
+.exp-role + .exp-role {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.exp-role-title { color: var(--text-bright); font-size: 1.2rem; margin: 0 0 0.25rem; }
 
 /* Key-fact chips */
 .exp-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.875rem 0 0; padding: 0; }
@@ -97,12 +86,14 @@
 
 .exp-stack { --cat-color: var(--accent); margin-top: 1.25rem; }
 
+/* Phones: drop the date column, put the years above the card */
 @media (max-width: 45rem) {
-  .exp-step-company { font-size: 0.85rem; }
-  .exp-step-years { font-size: 0.7rem; }
-  .exp-roles.multi { padding-left: 1.125rem; }
-  .exp-role-dot { left: -1.5625rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .exp-roles { animation: none; }
+  .exp-item {
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    column-gap: 0.875rem;
+  }
+  .exp-when { grid-column: 2; grid-row: 1; text-align: left; padding: 0 0 0.375rem; }
+  .exp-dot { grid-column: 1; grid-row: 1 / span 2; margin-top: 0.1rem; }
+  .exp-card { grid-column: 2; grid-row: 2; padding: 1rem 1.125rem; }
+  .exp-item:not(:last-child)::before { left: calc(0.625rem - 1px); top: 0.7rem; bottom: -0.7rem; }
 }
