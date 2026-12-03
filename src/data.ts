@@ -103,7 +103,7 @@ export const skills: SkillGroup[] = [
   },
   {
     category: 'Backend & APIs',
-    items: ['Node.js', '.NET', 'GraphQL', 'PostgreSQL'],
+    items: ['Node.js', 'Java', 'Spring Boot', '.NET', 'GraphQL', 'PostgreSQL'],
   },
   {
     category: 'AI-Assisted Development',
@@ -191,6 +191,7 @@ export const experience: ExperienceEntry[] = [
           'BFF architecture',
           'Next.js and React e-commerce platform',
           'TypeScript API layer',
+          'Java and Spring Boot',
           'API orchestration',
           'MCP servers',
           'LangGraph multi-agent flows',
@@ -214,6 +215,7 @@ export const experience: ExperienceEntry[] = [
           'Migration to React and TypeScript',
           'Service Request Platform',
           'Role-based SSO approval workflows',
+          'Java and Spring Boot',
           '.NET/C# REST APIs',
           'API contracts and documentation',
           'GitHub Actions CI/CD',
