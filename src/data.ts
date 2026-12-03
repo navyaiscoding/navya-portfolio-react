@@ -231,7 +231,6 @@ export const experience: ExperienceEntry[] = [
           'Two FinTech apps in React and TypeScript',
           'Account Opening Portal',
           'Stock Locate Portal',
-          'Java and Spring Boot',
           '.NET/C# REST APIs',
           'JWT and OAuth authentication',
           'Relational database queries',
