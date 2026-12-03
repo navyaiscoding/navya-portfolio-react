@@ -40,6 +40,8 @@ export const skillIcons: Record<string, SkillIcon> = {
   Vite: { src: `${DEVICON}/vitejs/vitejs-original.svg` },
   Figma: { src: `${DEVICON}/figma/figma-original.svg` },
   'Node.js': { src: `${DEVICON}/nodejs/nodejs-original.svg` },
+  Java: { src: `${DEVICON}/java/java-original.svg` },
+  'Spring Boot': { src: `${DEVICON}/spring/spring-original.svg` },
   '.NET': { src: `${DEVICON}/dot-net/dot-net-original.svg` },
   GraphQL: { src: `${DEVICON}/graphql/graphql-plain.svg` },
   PostgreSQL: { src: `${DEVICON}/postgresql/postgresql-original.svg` },
